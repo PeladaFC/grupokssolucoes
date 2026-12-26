@@ -58,7 +58,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .abas button[aria-selected=true]{color:var(--cal)}
 .abas button[aria-selected=true]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--lance)}
 #abaCampo{display:grid;grid-template-rows:minmax(0,1fr) 178px;padding-bottom:8px;overflow:hidden}
-#campo{width:calc(100% + 16px);margin-inline:-8px}
+/* preso ao espaço dele: no iPhone, height:100% sozinho invadia os botões */
+.chao{position:relative;min-height:0;margin-inline:-8px}
+#campo{position:absolute;left:0;top:0;width:100%;height:100%}
 .gramado{display:block;width:100%;height:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;overflow:visible}
 .gramado.mexe{touch-action:none;cursor:default}
 .gramado .risco{fill:none;stroke:#fff;stroke-opacity:.72;stroke-width:.2}
@@ -70,7 +72,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .gramado g:focus-visible .bola{stroke:var(--lance);stroke-width:.7}
 .onda{fill:none;stroke:var(--lance);stroke-width:.5;transform-box:fill-box;transform-origin:center;animation:onda 1.1s ease-out infinite}
 @keyframes onda{from{transform:scale(.4);opacity:1}to{transform:scale(2.6);opacity:0}}
-.painel{display:grid;align-content:start;gap:10px;padding-top:12px}
+.painel{position:relative;z-index:1;display:grid;align-content:start;gap:10px;padding-top:12px}
 .fala{min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;line-height:1.25}
 .teclas{display:flex;gap:8px}
 .teclas button{flex:1 1 0;min-height:66px;border-radius:14px;background:var(--placa2);display:grid;justify-items:center;align-content:center;gap:1px;padding:6px 2px;overflow:hidden}
@@ -87,7 +89,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .feito button{min-height:40px;padding:0 4px 0 14px;color:var(--lance);font-weight:700}
 .tempo{height:4px;border-radius:2px;background:var(--placa2);overflow:hidden}
 .tempo i{display:block;height:100%;background:var(--lance);transform-origin:left}
-.fila{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--e)*-1) calc(var(--d)*-1);padding-inline:var(--e) var(--d)}
+.fila{overscroll-behavior-x:contain;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--e)*-1) calc(var(--d)*-1);padding-inline:var(--e) var(--d)}
 .fila::-webkit-scrollbar{display:none}
 .ficha{flex:none;min-height:46px;padding:4px 17px;border-radius:23px;background:var(--placa2);font-weight:600;font-size:17px;white-space:nowrap}
 .ficha[aria-pressed=true]{background:var(--cal);color:var(--noite)}
@@ -100,7 +102,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .grade{list-style:none;padding:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px 12px}
 .quadro{display:block;width:100%}
 .quadro .foto{display:block;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--placa2)}
-.quadro img{width:100%;height:100%;object-fit:cover;display:block}
+.quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .quadro em{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:14px;font-weight:600;line-height:1;padding:4px 6px;border-radius:6px;background:rgba(12,20,17,.82)}
 .quadro u{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--cor);color:var(--noite);font-weight:700;font-size:15px;text-decoration:none;display:grid;place-items:center}
 .quadro .gira{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,20,17,.6);font-weight:600;font-size:15px;text-align:center;padding:8px}
@@ -123,6 +125,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #camera{position:fixed;inset:0;background:#000;overflow:hidden}
 .nativo #camera{background:transparent}
 #visor{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#visor[data-giro="180"]{transform:rotate(180deg)}
+#visor[data-giro="90"],#visor[data-giro="270"]{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}
+#visor[data-giro="270"]{transform:translate(-50%,-50%) rotate(270deg)}
 .sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000a,transparent 26%,transparent 60%,#000b)}
 .placar{position:absolute;left:var(--e);right:var(--d);top:calc(12px + var(--topo));display:flex;align-items:flex-start;gap:12px}
 .placar .num{width:52px;height:52px;border-radius:50%;background:var(--cor);color:var(--noite);display:grid;place-items:center;font-size:30px;font-weight:700;flex:none}
@@ -202,7 +207,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 <main id="controle" hidden>
   <header class="cabeca"><h1 id="tituloAba">Onde foi o lance?</h1><button id="btCabeca"></button></header>
-  <section class="aba" id="abaCampo"><svg class="gramado" id="campo" role="group" aria-label="Campo com as câmeras. Toque onde foi o lance."></svg><div class="painel" id="painel"></div></section>
+  <section class="aba" id="abaCampo"><div class="chao"><svg class="gramado" id="campo" role="group" aria-label="Campo com as câmeras. Toque onde foi o lance."></svg></div><div class="painel" id="painel"></div></section>
   <section class="aba" id="abaLances" hidden></section>
   <section class="aba" id="abaCameras" hidden>
     <div class="fila" id="tipos" style="padding-block:2px 6px"></div>
@@ -320,7 +325,7 @@ function pontoDe(svg,e){var p=new DOMPoint(e.clientX,e.clientY).matrixTransform(
    RedeSala  página web: sala ao vivo, com as peças do claude.ai ou com PecasDiretas (de celular para celular) */
 
 function RedeHttp(k){
-  var r={modo:"http",codigo:k,cameras:[],sumidas:[],campo:"society",lances:[],falhas:0,recusado:false},faltam=[];
+  var r={modo:"http",codigo:k,cameras:[],fora:[],sumidas:[],campo:"society",lances:[],falhas:0,recusado:false},faltam=[],vistas={};
   function pedir(c,q,metodo,limite){
     var u=c+"?k="+encodeURIComponent(k)+(window.Nativo?"&aqui=1":"");for(var i in q||{})u+="&"+i+"="+encodeURIComponent(q[i]);
     var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},limite||5000);
@@ -333,7 +338,8 @@ function RedeHttp(k){
   r.bater=function(){
     if(ocupado||document.hidden)return;ocupado=true;
     pedir("/api/estado",null,"GET",3000).then(function(s){r.falhas=0;r.campo=s.campo;r.sumidas=s.sumidas;
-      r.cameras=s.cameras.sort(function(a,b){return a.cam-b.cam}).map(function(c){c.id=""+c.cam;return c})},function(){r.falhas++}).finally(function(){ocupado=false;mudou()});
+      r.cameras=s.cameras.sort(function(a,b){return a.cam-b.cam}).map(function(c){c.id=""+c.cam;vistas[c.cam]=c;return c});
+      r.fora=s.sumidas.filter(function(n){return vistas[n]}).map(function(n){return Object.assign({},vistas[n],{filmando:false})})},function(){r.falhas++}).finally(function(){ocupado=false;mudou()});
   };
   r.listar=function(){
     if(listando||r.falhas||document.hidden)return;listando=true;
@@ -359,7 +365,7 @@ function RedeHttp(k){
 }
 
 function RedeSala(pecas,modo,codigo){
-  var r={modo:modo,codigo:codigo||"",cameras:[],sumidas:[],campo:guarda("campo")||"society",lances:[]},sala=null,db=null,arq=null,docs=[],vistas={},eus={},esperas={},fotos={},pedidosFoto={};
+  var r={modo:modo,codigo:codigo||"",cameras:[],fora:[],sumidas:[],campo:guarda("campo")||"society",lances:[]},sala=null,db=null,arq=null,docs=[],vistas={},eus={},esperas={},fotos={},pedidosFoto={};
   function emitir(t,d){return sala?sala.emit(t,d).catch(function(){}):Promise.resolve()}
   function atualizar(doc,v){return (async function(){for(var i=0;i<4;i++){try{await db.doc("lances/"+doc).update(v);return true}catch(e){await esperar(900*(i+1))}}return false})()}
   r.atualizar=atualizar;r.emitir=emitir;
@@ -370,8 +376,12 @@ function RedeSala(pecas,modo,codigo){
     cs.sort(function(a,b){return a.desde-b.desde||(a.id<b.id?-1:1)});
     if(papel==="camera"&&window.CameraWeb)CameraWeb.acertarNumero(cs);
     r.cameras=cs.filter(function(c){return nums[c.cam]?false:(nums[c.cam]=true)}).sort(function(a,b){return a.cam-b.cam});
-    var t=Date.now();r.cameras.forEach(function(c){vistas[c.cam]=t});
-    r.sumidas=Object.keys(vistas).map(Number).filter(function(n){return !nums[n]&&t-vistas[n]>6000&&t-vistas[n]<6e5});mudou();
+    var t=Date.now();r.cameras.forEach(function(c){vistas[c.cam]={t:t,c:c}});
+    /* saiu porque quis: não é câmera sumida */
+    ps.forEach(function(p){var v=p.presence||{};if(v.id&&v.papel!=="camera")Object.keys(vistas).forEach(function(n){if(vistas[n].c.id===v.id&&!nums[n])delete vistas[n]})});
+    var idas=Object.keys(vistas).map(Number).filter(function(n){return !nums[n]&&t-vistas[n].t<6e5});
+    r.fora=idas.map(function(n){return Object.assign({},vistas[n].c,{filmando:false})});
+    r.sumidas=idas.filter(function(n){return t-vistas[n].t>4000});mudou();
   }
   function montar(){
     r.lances=docs.map(function(s){
@@ -438,22 +448,25 @@ function RedeSala(pecas,modo,codigo){
 
 /* As mesmas peças do claude.ai (sala, banco e arquivos), mas de celular para celular, sem guardar nada em servidor. */
 function PecasDiretas(codigo){
-  var T=window.Conexao,room=null,meu={},gente={},ouvintes=[],topicos={},ligou=[],K="pol.db."+codigo;
+  var T=window.Conexao,room=null,meu={},gente={},ouvintes=[],topicos={},ligou=[],ouvi={},K="pol.db."+codigo;
   room=T.joinRoom(Object.assign({appId:"br.com.repeteco",password:"pol-"+codigo},window.RELES?{relayConfig:{urls:window.RELES},rtcConfig:{iceServers:[]}}:{}),"partida-"+codigo);
   var aEv=room.makeAction("ev"),aPr=room.makeAction("pr"),aDb=room.makeAction("db"),aQuer=room.makeAction("quer"),aVid=room.makeAction("vid");
   function quem(p,eu){return {peer:p,isMe:eu,sameTab:eu,kind:"viewer",guest:false,by:null}}
-  function lista(){return [Object.assign(quem(T.selfId,true),{presence:meu})].concat(Object.keys(gente).map(function(p){return Object.assign(quem(p,false),{presence:gente[p]})}))}
+  function lista(){return [Object.assign(quem(T.selfId,true),{presence:meu})].concat(Object.keys(gente).filter(function(p){return !(gente[p].pulso&&Date.now()-(ouvi[p]||0)>9000)}).map(function(p){return Object.assign(quem(p,false),{presence:gente[p]})}))}
+  function eu(){return meu.papel==="camera"?Object.assign({pulso:1},meu):meu}
   function avisa(){ouvintes.forEach(function(f){f({peers:lista()})})}
   function entregar(t,d,p,eu){(topicos[t]||[]).forEach(function(f){f(Object.assign(quem(p,eu),{topic:t,data:d}))})}
-  room.onPeerJoin=function(p){gente[p]=gente[p]||{};aPr.send(meu,{target:p}).catch(nada);var t=tudo();for(var i=0;i<t.length;i+=20)aDb.send(t.slice(i,i+20),{target:p}).catch(nada);avisa();faltando()};
+  room.onPeerJoin=function(p){gente[p]=gente[p]||{};aPr.send(eu(),{target:p}).catch(nada);var t=tudo();for(var i=0;i<t.length;i+=20)aDb.send(t.slice(i,i+20),{target:p}).catch(nada);avisa();faltando()};
   room.onPeerLeave=function(p){delete gente[p];avisa()};
   function nada(){}
-  aPr.onMessage=function(v,x){if(v&&typeof v==="object"){gente[x.peerId]=v;avisa()}};
+  /* a câmera dá sinal de vida: celular que apagou ou ficou sem internet some em 9 s, não em meio minuto */
+  setInterval(function(){if(meu.papel==="camera"&&Object.keys(gente).length)aPr.send(eu()).catch(nada)},2500);
+  aPr.onMessage=function(v,x){if(v&&typeof v==="object"){gente[x.peerId]=v;ouvi[x.peerId]=Date.now();avisa()}};
   aEv.onMessage=function(m,x){if(m&&typeof m.t==="string")entregar(m.t,m.d,x.peerId,false)};
   var sala={
     emit:async function(t,d){entregar(t,d,T.selfId,true);if(Object.keys(gente).length)await aEv.send({t:t,d:d})},
     on:function(t,f){(topicos[t]=topicos[t]||[]).push(f)},
-    presence:async function(p){meu=Object.assign({},meu);for(var i in p)if(p[i]===null)delete meu[i];else meu[i]=p[i];avisa();if(Object.keys(gente).length)await aPr.send(meu)},
+    presence:async function(p){meu=Object.assign({},meu);for(var i in p)if(p[i]===null)delete meu[i];else meu[i]=p[i];avisa();if(Object.keys(gente).length)await aPr.send(eu())},
     peers:lista,onPeers:function(f){ouvintes.push(f);setTimeout(avisa,0)},connected:function(){return Object.keys(gente).length>0||navigator.onLine!==false},onConnection:function(f){ligou.push(f)}
   };
   ["online","offline"].forEach(function(e){addEventListener(e,function(){ligou.forEach(function(f){f(sala.connected())})})});
@@ -518,7 +531,7 @@ function PecasDiretas(codigo){
    do lance, corta-se da que tem segundos suficientes antes do toque. */
 var CameraWeb=window.CameraWeb={
   id:guarda("id")||(function(){var i=novoId();guarda("id",i);return i})(),num:+(guarda("num")||1),desde:0,pos:guarda("pos")||"",
-  fluxo:null,grav:[],aberto:null,problema:"",tipo:"",lentes:[],lente:guarda("lente")||"",alta:guarda("alta")==="1",envia:guarda("envia")!=="0",bat:null,feitos:{},abrindo:false,CADA:25000,VIDA:54000,
+  fluxo:null,grav:[],aberto:null,problema:"",tipo:"",lentes:[],lente:guarda("lente")||"",alta:guarda("alta")==="1",mao:+(guarda("giro")||0),fisico:null,envia:guarda("envia")!=="0",bat:null,feitos:{},abrindo:false,CADA:25000,VIDA:54000,
   ligar:async function(){
     if(this.abrindo)return;this.abrindo=true;this.problema="";mudou();
     try{
@@ -544,6 +557,17 @@ var CameraWeb=window.CameraWeb={
       this.problema=e.name==="NotAllowedError"?(R.modo==="claude"?"A câmera não foi liberada. Dentro do app do Claude ela não abre: use o Chrome ou o Safari.":"A câmera não foi liberada. Permita câmera e microfone nos ajustes do navegador."):e.name==="NotFoundError"?"Não achei câmera neste aparelho.":e.name==="NotReadableError"?"Outro app está usando a câmera. Feche ele.":"Este navegador não consegue filmar. Use o Chrome ou o Safari atualizado.";
     }finally{this.abrindo=false;this.avisar();mudou()}
   },
+  /* Quanto girar para o vídeo ficar em pé: compara como o celular está na mão com como o navegador entregou a imagem. */
+  giro:function(){
+    var v=$("visor"),auto=0;
+    if(this.fisico!==null&&v.videoWidth){
+      var tela=(screen.orientation&&screen.orientation.angle)||0,larga=v.videoWidth>v.videoHeight,deitado=this.fisico%180===90;
+      auto=(tela-this.fisico+360)%360;
+      if((auto%180===90)!==(larga!==deitado))auto=larga!==deitado?(this.fisico===90?270:90):0;
+    }
+    return (auto+this.mao)%360;
+  },
+  ajeitar:function(){var g=this.giro();if($("visor").dataset.giro!==""+g)$("visor").dataset.giro=g},
   acordado:function(){if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(t){if(papel!=="camera")t.release();else CameraWeb.trava=t},function(){})},
   soltar:function(){
     if(this.aberto)this.fechar();
@@ -568,7 +592,7 @@ var CameraWeb=window.CameraWeb={
       this.grav=this.grav.filter(function(g){
         if(!(eu.aberto&&eu.aberto.g===g||g.lendo)&&t-g.criada>eu.VIDA&&eu.grav.length>1){g.fim=true;try{g.r.stop()}catch(e){}return false}return true});
     }
-    this.avisar();
+    this.ajeitar();this.avisar();
   },
   filmando:function(){var t=performance.now();return !!this.fluxo&&this.grav.some(function(g){return g.ultimo&&t-g.ultimo<4000})},
   memoria:function(){var t=performance.now(),i=Math.min.apply(null,this.grav.filter(function(g){return g.inicio}).map(function(g){return g.inicio}));return isFinite(i)?Math.floor((t-i)/1000):0},
@@ -597,7 +621,7 @@ var CameraWeb=window.CameraWeb={
     /* a gravação mais nova que já tinha os segundos pedidos; senão, a mais antiga */
     var de=toque-a*1000,boas=this.grav.filter(function(g){return g.inicio});if(!boas.length)return false;
     var g=boas.filter(function(x){return x.inicio<=de}).pop()||boas[0];
-    var l=this.aberto={id:id,doc:id+"-"+this.num,g:g,de:Math.max(de,g.inicio),ate:fim,cam:this.num,quando:Date.now()-ha,mini:this.imagem(320,.5)};
+    var l=this.aberto={id:id,doc:id+"-"+this.num,g:g,de:Math.max(de,g.inicio),ate:fim,cam:this.num,quando:Date.now()-ha,mini:this.imagem(320,.5),giro:this.giro()};
     this.feitos[id]=true;l.ficha={id:id,cam:l.cam,quando:l.quando,tipo:"",nome:"",mini:l.mini,asset:"",tamanho:0,duracao:0,situacao:"gravando"};
     if(R.db)R.db.doc("lances/"+l.doc).set(l.ficha).then(function(){l.anotado=true},function(){});
     if(navigator.vibrate)navigator.vibrate(120);mudou();return true;
@@ -607,7 +631,7 @@ var CameraWeb=window.CameraWeb={
     (async function(){
       if(g.r.state!=="inactive"&&g.ultimo<ate){await Promise.race([new Promise(function(r){g.avisa=r}),esperar(2500)]);g.avisa=null}
       var cru=new Blob(g.pedacos,{type:(g.r.mimeType||eu.tipo||"video/mp4").split(";")[0]}),bruto=performance.now()-g.inicio,f;g.lendo=false;
-      try{f=await cortar(cru,(l.de-g.inicio)/1000,(ate-g.inicio)/1000)}catch(e){console.warn("corte",e);f={blob:cru,duracao:bruto}}
+      try{f=await cortar(cru,(l.de-g.inicio)/1000,(ate-g.inicio)/1000,l.giro)}catch(e){console.warn("corte",e);f={blob:cru,duracao:bruto}}
       Object.assign(l.ficha,{duracao:Math.round(f.duracao),tamanho:f.blob.size});
       await Cofre.por({id:l.doc,lance:true,ficha:l.ficha,blob:f.blob});
       if(R.db){if(!l.anotado)await R.db.doc("lances/"+l.doc).set(l.ficha).catch(function(){});await R.atualizar(l.doc,{situacao:eu.envia||R.modo==="direto"?"enviando":"no celular",duracao:l.ficha.duracao,tamanho:f.blob.size})}
@@ -628,7 +652,7 @@ var CameraWeb=window.CameraWeb={
       await R.meus();
     }finally{this.enviando=false}
   },
-  imagem:function(w,q){var v=$("visor");if(!v.videoWidth)return "";var c=document.createElement("canvas");c.width=w;c.height=Math.round(w*v.videoHeight/v.videoWidth);c.getContext("2d").drawImage(v,0,0,c.width,c.height);return c.toDataURL("image/jpeg",q)},
+  imagem:function(w,q){var v=$("visor");if(!v.videoWidth)return "";var g=this.giro(),de=g%180===90,l=de?v.videoHeight:v.videoWidth,a=de?v.videoWidth:v.videoHeight,k=w/Math.max(l,a),c=document.createElement("canvas"),x=c.getContext("2d");c.width=Math.round(l*k);c.height=Math.round(a*k);x.translate(c.width/2,c.height/2);x.rotate(g*Math.PI/180);x.scale(k,k);x.drawImage(v,-v.videoWidth/2,-v.videoHeight/2);return c.toDataURL("image/jpeg",q)},
   foto:function(){
     var t=performance.now();if(t-(this.ultimaFoto||0)<1500)return;this.ultimaFoto=t;
     var f=this.imagem(400,.5),n=Math.ceil(f.length/3000),id=novoId().slice(0,8);if(!f||n>14)return;
@@ -637,24 +661,35 @@ var CameraWeb=window.CameraWeb={
   /* o que a tela precisa saber; o app Android responde com os mesmos campos */
   estado:function(){
     var v=$("visor"),eu=this;
-    return {numero:this.num,problema:this.problema,filmando:this.filmando(),memoria:this.memoria(),falta:this.aberto?Math.max(0,Math.ceil((this.aberto.ate-performance.now())/1000)):0,empe:v.videoHeight>v.videoWidth,calor:0,
+    return {numero:this.num,problema:this.problema,filmando:this.filmando(),memoria:this.memoria(),falta:this.aberto?Math.max(0,Math.ceil((this.aberto.ate-performance.now())/1000)):0,empe:v.videoWidth>0&&(v.videoHeight>v.videoWidth)!==(this.giro()%180===90),calor:0,
       ajustes:[this.lentes.length>1&&{nome:"Lente",valor:"Lente "+(this.lentes.map(function(d){return d.deviceId}).indexOf(this.agora)+1)+" de "+this.lentes.length,faz:function(){var l=eu.lentes,i=l.map(function(d){return d.deviceId}).indexOf(eu.agora);eu.lente=l[(i+1)%l.length].deviceId;guarda("lente",eu.lente);eu.ligar()}},
         {nome:"Imagem",valor:this.alta?"Alta (Full HD)":"Leve (HD)",faz:function(){eu.alta=!eu.alta;guarda("alta",eu.alta?"1":"0");eu.ligar()}},
+        {nome:"Girar a imagem",valor:this.mao?"Mais "+this.mao+" graus":"Automático",faz:function(){eu.mao=(eu.mao+90)%360;guarda("giro",eu.mao);eu.ajeitar()}},
         R.modo==="claude"&&{nome:"Mandar vídeos pela internet",valor:this.envia?"Sim, uns "+Math.round((antes+depois)*(this.alta?6.1:3.1)/8)+" MB cada":"Não",faz:function(){eu.envia=!eu.envia;guarda("envia",eu.envia?"1":"0");eu.enviar()}}].filter(Boolean)};
   }
 };
 document.addEventListener("visibilitychange",function(){if(papel!=="camera"||document.hidden||window.Nativo)return;if(!CameraWeb.fluxo||!CameraWeb.filmando())CameraWeb.ligar();else CameraWeb.acordado()});
+/* Para que lado está o chão. No Android vem sem pedir; o iPhone já entrega a imagem em pé. */
+(function(){
+  if(window.Nativo||/iPhone|iPad/.test(navigator.userAgent)||!window.DeviceMotionEvent)return;
+  var novo=null,desde=0;
+  addEventListener("devicemotion",function(e){
+    var g=e.accelerationIncludingGravity;if(!g||g.x===null||g.y===null)return;
+    var x=g.x,y=g.y,p=Math.abs(x)>7&&Math.abs(y)<5?(x>0?90:270):Math.abs(y)>7&&Math.abs(x)<5?(y>0?0:180):null,t=Date.now();
+    if(p===null)return;if(p!==novo){novo=p;desde=t}if(p!==CameraWeb.fisico&&(CameraWeb.fisico===null||t-desde>900)){CameraWeb.fisico=p;CameraWeb.ajeitar()}
+  });
+})();
 /* virou o celular: a gravação não pode misturar em pé com deitado */
 $("visor").addEventListener("resize",function(){var k=this.videoWidth>this.videoHeight,c=CameraWeb;if(c.deitado!==undefined&&c.deitado!==k&&c.fluxo){if(c.aberto)c.fechar();c.grav.forEach(function(g){g.fim=true;try{g.r.stop()}catch(e){}});c.grav=[];c.nova()}c.deitado=k});
 
 /* Corta sem perder qualidade: copia os pedaços já comprimidos a partir do quadro-chave. */
 var bib=null;
-async function cortar(blob,de,ate){
+async function cortar(blob,de,ate,giro){
   bib=bib||import(window.CORTADOR);var M;try{M=await bib}catch(e){bib=null;throw e}
   var ent=new M.Input({source:new M.BlobSource(blob),formats:M.ALL_FORMATS}),tv=await ent.getPrimaryVideoTrack(),ts=await ent.getPrimaryAudioTrack(),zero=await tv.getFirstTimestamp();
   var fmt=new M.Mp4OutputFormat({fastStart:"in-memory"}),web=fmt.getSupportedVideoCodecs().indexOf(tv.codec)<0;if(web)fmt=new M.WebMOutputFormat();
   var sai=new M.Output({format:fmt,target:new M.BufferTarget()}),pv=new M.EncodedPacketSink(tv),fv=new M.EncodedVideoPacketSource(tv.codec),fa=null;
-  sai.addVideoTrack(fv,{rotation:tv.rotation||0});
+  sai.addVideoTrack(fv,{rotation:((tv.rotation||0)+(giro||0))%360});
   if(ts&&fmt.getSupportedAudioCodecs().indexOf(ts.codec)>=0){fa=new M.EncodedAudioPacketSource(ts.codec);sai.addAudioTrack(fa)}
   await sai.start();
   var p=await pv.getKeyPacket(zero+Math.max(0,de),{verifyKeyPackets:true})||await pv.getFirstKeyPacket({verifyKeyPackets:true}),base=p.timestamp,fim=zero+ate,meta={decoderConfig:await tv.getDecoderConfig()},ult=base;
@@ -708,8 +743,17 @@ function ir(p){
   if(era==="camera"&&!window.Nativo)CameraWeb.sair();
   if(p==="camera"&&!window.Nativo){CameraWeb.desde=Date.now();CameraWeb.dito="";CameraWeb.ligar()}
   if(p==="controle"){if(R.sala)R.sala.presence({papel:"controle"}).catch(function(){});if(R.buscar)R.buscar()}
+  if(R.modo==="direto"){
+    try{if(p){sessionStorage.setItem("pol.papel",p);if(!(history.state&&history.state.papel))history.pushState({papel:p},"",location.href)}else sessionStorage.removeItem("pol.papel")}catch(e){}
+  }
   mexeu=Date.now();mudou();
 }
+/* voltar (ou deslizar da borda no iPhone) fecha o que está aberto, em vez de sair da partida */
+addEventListener("popstate",function(){
+  if(!R||R.modo!=="direto"||!papel)return;
+  var fica=function(){history.pushState({papel:papel},"",location.href)};
+  if(folhaAtual){fica();fecharFolha()}else if(papel==="camera"){fica();$("sairCamera").click()}else if(aba!=="Campo"){fica();aba="Campo";mudou()}else ir("");
+});
 $("souCamera").onclick=function(){ir("camera")};$("souControle").onclick=function(){ir("controle")};
 
 /* ---- celular que filma ---- */
@@ -773,11 +817,13 @@ function tecla(c,f,marcada){
   var r=resta(c.cam),b=novo("button",{"class":r?"grava":socorro(c)?"mal":"",style:"--cor:"+CORES[c.cam],"aria-label":"Câmera "+c.cam+", "+saude(c),clique:f},[novo("b",{texto:c.cam}),novo("span",{texto:r?"Mais "+r+" s":R.ligada()?saude(c):"Sem contato"})]);
   if(marcada!==undefined)b.setAttribute("aria-pressed",marcada);return b;
 }
-function chaveCams(){return JSON.stringify(R.cameras.map(function(c){return [c.cam,c.posicao,c.abertura,c.filmando,saude(c),resta(c.cam),socorro(c)]}))+R.campo+virado+innerWidth+"x"+innerHeight}
+/* no desenho, a câmera que perdeu contato continua no lugar dela, apagada */
+function noDesenho(){return R.cameras.concat(R.fora.filter(function(f){return !cam(f.cam)}))}
+function chaveCams(){return JSON.stringify(noDesenho().map(function(c){return [c.cam,c.posicao,c.abertura,c.filmando,saude(c),resta(c.cam),socorro(c)]}))+R.campo+virado+innerWidth+"x"+innerHeight}
 function pintarControle(){
   ["Campo","Lances","Cameras"].forEach(function(a){$("aba"+a).hidden=a!==aba});
   document.querySelectorAll("[data-aba]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.aba===aba)});
-  $("abaLancesTexto").textContent=R.lances.length?"Lances ("+R.lances.length+")":"Lances";
+  $("abaLancesTexto").textContent=R.lances.length?"Lances ("+grupos(R.lances).length+")":"Lances";
   $("tituloAba").textContent={Campo:"Onde foi o lance?",Lances:"Lances",Cameras:"Câmeras no campo"}[aba];$("btCabeca").textContent=aba==="Cameras"?"Virar o campo":"Convidar";
   if(R.recusado){if(!folhaAtual)pedirCodigo("Qual é o código da partida?","São os 4 números que aparecem na câmera.",4,function(v){location.hash=v;location.reload()});return}
   if(aba==="Campo")pintarCampo();else if(aba==="Lances")pintarLances();else planta();
@@ -785,10 +831,12 @@ function pintarControle(){
 function pintarCampo(){
   if(toque&&Date.now()>toque.ate)toque=null;
   var k=chaveCams()+JSON.stringify(toque)+R.ligada(),s=$("campo");
-  if(s.dataset.k!==k){s.dataset.k=k;desenharCampo(s,{cameras:R.cameras,tipo:R.campo,toque:toque,aceso:function(c){return resta(c.cam)>0}});s.style.opacity=R.ligada()||!R.cameras.length?1:.45}
+  if(s.dataset.k!==k){s.dataset.k=k;desenharCampo(s,{cameras:noDesenho(),tipo:R.campo,toque:toque,aceso:function(c){return resta(c.cam)>0}});s.style.opacity=R.ligada()||!noDesenho().length?1:.45}
   var p=$("painel");if(p.contains(document.activeElement)&&document.activeElement.id==="nome")return;
   if(atual){
-    var fim=gravando[atual.cams[0]]||0;
+    var fim=gravando[atual.cams[0]]||0,ida=R.sumidas.filter(function(n){return atual.cams.indexOf(n)>=0&&!R.lances.some(function(l){return l.id===atual.id&&l.cam===n&&l.tem})});
+    if(ida.length&&!atual.antigo){atual.fala=as_cameras(ida).replace("a","A")+(ida.length>1?" sumiram":" sumiu")+". O vídeo vem quando voltar";atual.ruim=atual.sumiu=true}
+    else if(atual.sumiu){atual.sumiu=atual.ruim=false;atual.fala="Peguei com "+as_cameras(atual.cams)}
     pintarEm(p,"lance"+JSON.stringify([atual.id,atual.tipo,atual.nome,atual.fala,atual.ruim,atual.escreve,nomes]),painelLance);
     var i=$("tempo");if(i)i.style.transform="scaleX("+Math.max(0,Math.min(1,(fim-Date.now())/(1000*Math.max(1,depois))))+")";
     return;
@@ -797,10 +845,9 @@ function pintarCampo(){
   if(aviso&&aviso.ate>Date.now()){f=aviso.t;ruim=aviso.ruim}
   else if(av)f=av;else if(!R.cameras.length){f=R.modo==="http"?"Procurando a câmera":"Nenhuma câmera ainda. Toque em Convidar e leia o código com o celular do tripé.";ruim=false}
   else if(mal)f="A câmera "+mal.cam+" "+socorro(mal);
-  else{f="Toque no campo e eu pego os últimos "+antes+" segundos";ruim=false}
+  else{f=R.cameras.length>1?"Toque no campo: todas as câmeras salvam os últimos "+antes+" segundos":"Toque no campo e eu pego os últimos "+antes+" segundos";ruim=false}
   pintarEm(p,"livre"+f+ruim+chaveCams()+R.ligada(),function(){
-    var bs=R.cameras.map(function(c){return tecla(c,function(){marcar([c.cam])})});
-    if(bs.length>1)bs.push(novo("button",{"class":"todas",clique:function(){marcar([])}},[novo("b",{texto:"Todas"}),novo("span",{texto:"juntas"})]));
+    var bs=R.cameras.map(function(c){return tecla(c,function(){marcar(c.cam)})});
     return [novo("p",{"class":"fala"+(ruim?" ruim":""),role:"status",texto:f}),bs.length?novo("div",{"class":"teclas"},bs):null].filter(Boolean)});
 }
 function fichas(l,campo){return l.map(function(t){return novo("button",{"class":"ficha",type:"button","aria-pressed":atual[campo]===t,texto:t,clique:function(){var v={};v[campo]=atual[campo]===t?"":t;descrever(v)}})})}
@@ -820,8 +867,17 @@ function descrever(v){
   if(!atual)return;var a=atual;Object.assign(a,v);R.lances.forEach(function(l){if(l.id===a.id)Object.assign(l,v)});mudou();
   if(a.antigo)falar("Guardado");R.descrever(a.id,a.cams,{tipo:a.tipo,nome:a.nome}).then(function(ok){if(!ok&&R.lances.some(function(l){return l.id===a.id}))falar("Não consegui guardar o nome. Tente de novo.",true)});
 }
-async function marcar(quais){
-  var id=novoId(),t0=Date.now(),a=antes,d=depois,falta=quais.length?quais.slice():R.cameras.map(function(c){return c.cam}),sim=[],nao=[];if(!falta.length)return;
+/* A cada toque, todas as câmeras salvam. A que vê melhor o lugar tocado vira a principal do lance,
+   e dá para trocar depois. Nenhuma é apagada sozinha. */
+var boas={};try{boas=JSON.parse(guarda("boas")||"{}")}catch(e){}
+function preferir(id,n){boas[id]=n;var k=Object.keys(boas);k.slice(0,Math.max(0,k.length-300)).forEach(function(i){delete boas[i]});guarda("boas",JSON.stringify(boas))}
+function grupos(ls){
+  var g={},r=[];ls.forEach(function(l){if(!g[l.id]){g[l.id]=[];r.push(g[l.id])}g[l.id].push(l)});
+  return r.map(function(v){v.sort(function(a,b){return a.cam-b.cam});var p=v.filter(function(l){return l.cam===boas[l.id]})[0];return {todos:v,p:p&&(p.tem||!v.some(function(l){return l.tem}))?p:v.filter(function(l){return l.tem})[0]||v[0]}});
+}
+async function marcar(preferida){
+  var id=novoId(),t0=Date.now(),a=antes,d=depois,falta=R.cameras.map(function(c){return c.cam}),sim=[],nao=[];if(!falta.length)return;
+  if(preferida)preferir(id,preferida);
   if(navigator.vibrate)navigator.vibrate(60);
   falta.forEach(function(n){gravando[n]=t0+d*1000});var e=atual={id:id,cams:falta.slice(),tipo:"",nome:"",fala:"Chamando a câmera"};mudou();
   while(falta.length&&Date.now()-t0<9000){
@@ -833,21 +889,25 @@ async function marcar(quais){
   sim.sort();e.fala="Peguei com "+as_cameras(sim)+(ruins.length?", sem a "+e_lista(ruins):"");e.ruim=!!ruins.length;mudou();
 }
 $("campo").onclick=function(ev){
-  if(!R.cameras.length){if(R.modo!=="http")convidarWeb();return}
-  var g=ev.target.closest("[data-cam]"),vivas=R.cameras.filter(function(c){return c.filmando});if(!vivas.length)vivas=R.cameras;
-  if(g){toque=null;marcar([+g.dataset.cam]);return}
-  var p=pontoDe(this,ev);toque={x:p[0],y:p[1],ate:Date.now()+Math.max(2,depois)*1000};marcar([melhor(p[0],p[1],vivas).cam]);
+  var g=ev.target.closest("[data-cam]");
+  if(g&&!cam(+g.dataset.cam)){falar("A câmera "+g.dataset.cam+" está sem contato. Veja a tela dela.",true);return}
+  if(!R.cameras.length){if(R.modo!=="http"&&!R.fora.length)convidarWeb();else falar("Nenhuma câmera com contato agora.",true);return}
+  var vivas=R.cameras.filter(function(c){return c.filmando});if(!vivas.length)vivas=R.cameras;
+  if(g){toque=null;marcar(+g.dataset.cam);return}
+  var p=pontoDe(this,ev);toque={x:p[0],y:p[1],ate:Date.now()+Math.max(2,depois)*1000};marcar(melhor(p[0],p[1],vivas).cam);
 };
 
 /* ---- lances ---- */
 function duracao(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
-function cartao(l){
+function cartao(g){
+  var l=g.p,n=g.todos.length;
   var img=l.mini?novo("img",{src:l.mini,alt:"",loading:"lazy"}):null;if(img)img.onerror=function(){img.remove()};
-  return novo("li",{},[novo("button",Object.assign({"class":"quadro",style:"--cor:"+CORES[l.cam],"aria-label":titulo(l)+", câmera "+l.cam+", "+hora(l.quando),clique:function(){ver(l)}},l.tem?{}:{disabled:""}),[
-    novo("span",{"class":"foto"},[img,novo("u",{texto:l.cam}),l.tem?novo("em",{texto:duracao(l.duracao)}):novo("span",{"class":"gira",texto:l.falta})]),novo("b",{texto:titulo(l)}),novo("small",{texto:hora(l.quando)})])]);
+  return novo("li",{},[novo("button",Object.assign({"class":"quadro",style:"--cor:"+CORES[l.cam],"aria-label":titulo(l)+", câmera "+l.cam+", "+hora(l.quando),clique:function(){ver(l,true)}},l.tem?{}:{disabled:""}),[
+    novo("span",{"class":"foto"},[img,novo("u",{texto:l.cam}),l.tem?novo("em",{texto:duracao(l.duracao)}):novo("span",{"class":"gira",texto:l.falta})]),novo("b",{texto:titulo(l)}),novo("small",{texto:hora(l.quando)+(n>1?", "+n+" câmeras":"")})])]);
 }
 function grade(pai,ls,t,x){
-  pintarEm(pai,JSON.stringify(ls.map(function(l){return [l.doc,l.tipo,l.nome,l.tem,l.falta,l.mini.length]}))+t,function(){return ls.length?[novo("ul",{"class":"grade"},ls.map(cartao))]:[novo("div",{"class":"vazio"},[novo("h2",{texto:t}),novo("p",{texto:x})])]});
+  var gs=grupos(ls);
+  pintarEm(pai,JSON.stringify(gs.map(function(g){var l=g.p;return [l.doc,l.tipo,l.nome,l.tem,l.falta,l.mini.length,g.todos.length]}))+t,function(){return gs.length?[novo("ul",{"class":"grade"},gs.map(cartao))]:[novo("div",{"class":"vazio"},[novo("h2",{texto:t}),novo("p",{texto:x})])]});
 }
 function pintarLances(){
   var a=$("abaLances"),quem=[];R.lances.forEach(function(l){[l.nome,l.tipo].forEach(function(n){if(n&&quem.indexOf(n)<0)quem.push(n)})});if(quem.indexOf(filtro)<0)filtro="";
@@ -855,7 +915,7 @@ function pintarLances(){
   a.firstChild.hidden=!quem.length;pintarEm(a.firstChild,JSON.stringify([quem,filtro]),function(){return ["Todos"].concat(quem).map(function(n,i){var v=i?n:"";return novo("button",{"class":"ficha","aria-pressed":filtro===v,texto:n,clique:function(){filtro=v;mudou()}})})});
   grade(a.lastChild,R.lances.filter(function(l){return !filtro||l.nome===filtro||l.tipo===filtro}),"Nenhum lance ainda","Na aba Campo, toque onde aconteceu. O vídeo pega os "+antes+" segundos de antes também.");
 }
-async function ver(l){
+async function ver(l,abre){
   var v=novo("video",{controls:"",playsinline:"",autoplay:""}),fala=novo("p",{"class":"fraco",role:"status",texto:R.onde(l)}),arq=null,u="",baixar,certeza=false;
   var http=R.modo==="http",manda=!http&&navigator.canShare&&R.modo==="direto";
   baixar=http?novo("a",{"class":"bt forte",href:R.baixar(l),download:"",texto:"Baixar vídeo",style:"color:#1A1500;text-decoration:none"}):novo("button",{"class":"bt forte",texto:manda?"Mandar ou salvar":"Baixar vídeo",disabled:"",clique:async function(){
@@ -867,10 +927,12 @@ async function ver(l){
     }catch(e){if(e&&(e.name==="AbortError"||e.code==="declined"))return;fala.textContent=e&&e.code==="host_unavailable"?"Este aplicativo não deixa baixar. Abra no Chrome ou no Safari.":"Não consegui. Tente de novo."}}});
   if(http&&window.Nativo){baixar=null;fala.textContent=l.cam===Cam.estado().numero?"Este vídeo já está na galeria deste celular, no álbum Repeteco.":R.onde(l)}
   var apaga=novo("button",{"class":"bt nu",texto:"Apagar",clique:async function(){
-    if(!certeza){certeza=true;apaga.textContent="Apagar de vez";apaga.className="bt ruim";fala.textContent="Apaga o vídeo de todos os celulares, menos o que você já baixou. Não dá para desfazer.";return}
+    if(!certeza){certeza=true;apaga.textContent="Apagar de vez";apaga.className="bt ruim";fala.textContent=(troca?"Apaga só o vídeo da câmera "+l.cam+", em todos os celulares.":"Apaga o vídeo de todos os celulares, menos o que você já baixou.")+" Não dá para desfazer.";return}
     apaga.disabled=true;if(await R.apagar(l)){fecharFolha();falar("Lance apagado")}else{apaga.disabled=false;fala.textContent="Não consegui apagar. Tente de novo."}}});
   var nome=papel==="controle"?novo("button",{"class":"bt",texto:"Mudar nome",clique:function(){fecharFolha();aba="Campo";atual={id:l.id,cams:R.lances.filter(function(x){return x.id===l.id}).map(function(x){return x.cam}),tipo:l.tipo,nome:l.nome,fala:"Lance das "+hora(l.quando),antigo:true};mudou()}}):null;
-  abrirFolha(titulo(l),[v,novo("div",{"class":"dupla"},[baixar,nome,baixar&&nome?null:apaga]),fala,baixar&&nome?apaga:null],{fechou:function(){v.pause();v.removeAttribute("src");v.load();if(/^blob:/.test(u))URL.revokeObjectURL(u)}});
+  var irmaos=grupos(R.lances.filter(function(x){return x.id===l.id}))[0],troca=irmaos&&irmaos.todos.length>1?novo("div",{style:"display:grid;gap:8px"},[novo("p",{"class":"fraco",texto:"Escolha a melhor câmera. As outras continuam salvas."}),novo("div",{"class":"teclas"},irmaos.todos.map(function(x){
+    var b=novo("button",{style:"--cor:"+CORES[x.cam]+";min-height:54px","aria-pressed":x.cam===l.cam,"aria-label":"Câmera "+x.cam,clique:function(){if(x.cam===l.cam)return;preferir(x.id,x.cam);fecharFolha();ver(x);mudou()}},[novo("b",{texto:x.cam}),novo("span",{texto:x.tem?x.cam===l.cam?"Escolhida":"Ver esta":x.falta})]);b.disabled=!x.tem;return b}))]):null;
+  abrirFolha(titulo(l),[v,troca,novo("div",{"class":"dupla"},[baixar,nome,baixar&&nome?null:apaga]),fala,baixar&&nome?apaga:null],{fechou:function(){v.pause();v.removeAttribute("src");v.load();if(/^blob:/.test(u))URL.revokeObjectURL(u)}});
   try{u=await R.video(l);v.src=u;v.play().catch(function(){});if(!http){arq=await R.blob(l);baixar.disabled=false}}catch(e){fala.textContent="Este vídeo não abriu agora. A câmera "+l.cam+" pode estar desligada."}
 }
 
@@ -964,7 +1026,8 @@ window.voltar=function(){if(noite)escurecer(false);else if(!$("fundo").hidden)fe
       guarda("partida",c);history.replaceState(null,"","#"+c);R=RedeSala(PecasDiretas(c),"direto",c);addEventListener("hashchange",function(){location.reload()});
       if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
     }
-    R.iniciar();ir("");
+    var volta="";try{volta=sessionStorage.getItem("pol.papel")||""}catch(e){}
+    R.iniciar();ir(R.modo==="direto"&&volta==="controle"?volta:"");
     setInterval(function(){if(papel==="camera")CameraWeb.bater()},500);setInterval(function(){if(R.arq)CameraWeb.enviar()},12000);
   }
   setInterval(mudou,500);
