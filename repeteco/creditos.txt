@@ -1,0 +1,19 @@
+# Créditos
+
+O Repeteco foi escrito do zero, com soluções aprendidas ou adaptadas destes projetos de código aberto:
+
+- InstantReplay, de Guillermo Franco e colaboradores (Apache License 2.0), https://github.com/GF3000/InstantReplay
+  Câmera ligada direto no compressor de vídeo, ajustes do compressor e controle pelo navegador via Wi-Fi local.
+  Adaptado e modificado em Captura.java e Gravador.java.
+- ClipIt (Apache License 2.0), https://github.com/riksha37-sudo/ClipIt
+  Memória circular de vídeo e som já comprimidos. Adaptado e modificado em Gravador.java, Som.java e Galeria.java.
+- qrcode-generator, de Kazuhiko Arase (MIT), https://github.com/kazuhikoarase/qrcode-generator
+  Desenha o QR Code na interface.
+- Fonte Barlow, The Barlow Project Authors (SIL Open Font License 1.1), https://github.com/jpt/barlow
+
+Os textos completos das licenças estão na pasta licencas.
+
+Na página web também:
+- Trystero (MIT), https://github.com/dmotz/trystero
+- Mediabunny (MPL-2.0), https://github.com/Vanilagy/mediabunny
+- qrcode-generator (MIT), https://github.com/kazuhikoarase/qrcode-generator
