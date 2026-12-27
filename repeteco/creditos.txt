@@ -13,7 +13,10 @@ O Repeteco foi escrito do zero, com soluções aprendidas ou adaptadas destes pr
 
 Os textos completos das licenças estão na pasta licencas.
 
+- MediaPipe Tasks Vision 0.10.21 e modelo Pose Landmarker Lite, do Google (Apache-2.0)
+
 Na página web também:
 - Trystero (MIT), https://github.com/dmotz/trystero
 - Mediabunny (MPL-2.0), https://github.com/Vanilagy/mediabunny
 - qrcode-generator (MIT), https://github.com/kazuhikoarase/qrcode-generator
+- MediaPipe Tasks Vision e modelo Pose Landmarker Lite, do Google (Apache-2.0), https://github.com/google-ai-edge/mediapipe
